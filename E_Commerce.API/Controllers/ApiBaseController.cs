@@ -1,6 +1,7 @@
 ﻿
 using E_Commerce.Application.Common;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace E_Commerce.API.Controllers;
 
@@ -40,4 +41,6 @@ public class ApiBaseController : Controller
         };
         return new ObjectResult(problem) { StatusCode = statusCode };
     }
+    protected string GetEmailFromToken()
+      => User.FindFirstValue(ClaimTypes.Email)!;
 }

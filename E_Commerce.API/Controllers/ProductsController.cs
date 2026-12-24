@@ -4,6 +4,7 @@ using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTOs.ProductBrands;
 using E_Commerce.Application.DTOs.Products;
 using E_Commerce.Application.DTOs.ProductTypes;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace E_Commerce.API.Controllers.v1;
@@ -16,6 +17,7 @@ public class ProductsController : ApiBaseController
     {
         _productService = productService;
     }
+    [Authorize]
     [HttpGet]
     [RedisCache(60)]
     public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery] ProductQueryParams queryParams)
@@ -23,6 +25,7 @@ public class ProductsController : ApiBaseController
         var result = await _productService.GetAllProductsAsync(queryParams);
         return ToActionResult(result);
     }
+    [Authorize]
     [HttpGet("{Id}")]
     [ProducesResponseType(typeof(ProductDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
@@ -31,12 +34,14 @@ public class ProductsController : ApiBaseController
         var product = await _productService.GetProductByIdAsync(id);
         return ToActionResult(product);
     }
+    [Authorize]
     [HttpGet("Types")]
     public async Task<ActionResult<IReadOnlyList<ProductTypeDto>>> GetAllProductTypes()
     {
         var productTypes = await _productService.GetAllTypesAsync();
         return ToActionResult(productTypes);
     }
+    [Authorize]
     [HttpGet("Brands")]
     public async Task<ActionResult<IReadOnlyList<ProductBrandDto>>> GetAllProductBrands()
     {
