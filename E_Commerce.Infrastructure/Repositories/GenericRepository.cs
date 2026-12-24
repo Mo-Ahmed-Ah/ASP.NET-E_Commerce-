@@ -1,6 +1,7 @@
 ﻿using E_Commerce.Domain.Contracts;
 using E_Commerce.Domain.Entities.Common;
 using E_Commerce.Infrastructure.Data.Contexts;
+using E_Commerce.Infrastructure.Spacifications;
 using Microsoft.EntityFrameworkCore;
 
 namespace E_Commerce.Infrastructure.Repositories;
@@ -37,5 +38,17 @@ internal class GenericRepository<TEntity, Tkey> : IGenericRepository<TEntity, Tk
     public void Update(TEntity entity)
     {
         _dbContext.Set<TEntity>().Update(entity);
+    }
+
+    public async Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecifications<TEntity, Tkey> spec)
+    {
+        var query = SpacificationEvaluator.GenerateQuery<TEntity, Tkey>(_dbContext.Set<TEntity>(), spec);
+        return await query.ToListAsync();
+    }
+
+    public async Task<TEntity?> GetByIdAsync(ISpecifications<TEntity, Tkey> spec)
+    {
+        var query = SpacificationEvaluator.GenerateQuery<TEntity, Tkey>(_dbContext.Set<TEntity>(), spec);
+        return await query.FirstOrDefaultAsync();
     }
 }

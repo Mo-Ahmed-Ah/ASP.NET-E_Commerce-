@@ -8,5 +8,7 @@ public interface IGenericRepository<TEntity, Tkey> where TEntity : BaseEntity<Tk
     void Update(TEntity entity);
     void Remove(TEntity entity);
     Task<TEntity?> GetByIdAsync(Tkey id);
+    Task<TEntity?> GetByIdAsync(ISpecifications<TEntity, Tkey> spec);
     Task<IReadOnlyList<TEntity>> GetAllAsync();
+    Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecifications<TEntity, Tkey> spec);
 }

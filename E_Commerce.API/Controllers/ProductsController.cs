@@ -1,4 +1,4 @@
-﻿using Asp.Versioning;
+﻿using E_Commerce.Application.Common;
 using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTOs.ProductBrands;
 using E_Commerce.Application.DTOs.Products;
@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace E_Commerce.API.Controllers.v1;
 
-[ApiVersion("1.0")]
+//[ApiVersion("1.0")]
 public class ProductsController : ApiBaseController
 {
     private readonly IProductService _productService;
@@ -16,9 +16,9 @@ public class ProductsController : ApiBaseController
         _productService = productService;
     }
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts()
+    public async Task<ActionResult<IReadOnlyList<ProductDto>>> GetAllProducts([FromQuery] ProductQueryParams queryParams)
     {
-        var result = await _productService.GetAllProductsAsync();
+        var result = await _productService.GetAllProductsAsync(queryParams);
         return ToActionResult(result);
     }
     [HttpGet("{Id}")]

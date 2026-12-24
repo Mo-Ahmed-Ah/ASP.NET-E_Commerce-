@@ -22,7 +22,7 @@ namespace E_Commerce.API
             builder.Services.AddSwaggerGen();
             builder.Services.InfrastructureDI(builder.Configuration);
             builder.Services.AddApplicationServices();
-            builder.Services.ApiVersioningSettings();
+            //builder.Services.ApiVersioningSettings();
             var app = builder.Build();
 
             await app.SeedAndMigrateDataAync();
