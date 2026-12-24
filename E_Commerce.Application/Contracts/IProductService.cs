@@ -7,7 +7,7 @@ namespace E_Commerce.Application.Contracts;
 
 public interface IProductService
 {
-    Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync(ProductQueryParams queryParams);
+    Task<Result<PaginatedResult<ProductDto>>> GetAllProductsAsync(ProductQueryParams queryParams);
     Task<Result<ProductDto>> GetProductByIdAsync(int? id);
     Task<Result<IReadOnlyList<ProductBrandDto>>> GetAllBrandsAsync();
     Task<Result<IReadOnlyList<ProductTypeDto>>> GetAllTypesAsync();

@@ -20,6 +20,8 @@ internal static class SpacificationEvaluator
                 query = query.OrderBy(spec.OrderBy);
             if (spec.OrderByDescending != null)
                 query = query.OrderByDescending(spec.OrderByDescending);
+            if (spec.IsPaginated)
+                query = query.Skip(spec.Skip).Take(spec.Take);
         }
 
         return query;

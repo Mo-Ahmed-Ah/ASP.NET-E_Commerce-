@@ -30,6 +30,7 @@ public class ProductWithTypeAndBrandSpec : BaseSpacifications<Product, int>
                 AddOrderBy(x => x.Id);
                 break;
         }
+        AddPagination(queryParams.PageSize, queryParams.PageIndex);
     }
 
     public ProductWithTypeAndBrandSpec(int id) : base(x => x.Id == id)

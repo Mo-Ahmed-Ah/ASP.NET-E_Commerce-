@@ -13,6 +13,12 @@ public abstract class BaseSpacifications<TEntity, TKey> : ISpecifications<TEntit
 
     public Expression<Func<TEntity, object>> OrderByDescending { get; private set; }
 
+    public int Take { get; private set; }
+
+    public int Skip { get; private set; }
+
+    public bool IsPaginated { get; private set; }
+
     protected BaseSpacifications(Expression<Func<TEntity, bool>> criteriaExpression)
     {
         Criteria = criteriaExpression;
@@ -29,6 +35,11 @@ public abstract class BaseSpacifications<TEntity, TKey> : ISpecifications<TEntit
     {
         IncludeExpressions.Add(includeExpression);
     }
-
+    protected void AddPagination(int pageSize, int pageIndex)
+    {
+        IsPaginated = true;
+        Take = pageSize;
+        Skip = (pageIndex - 1) * pageSize;
+    }
 
 }

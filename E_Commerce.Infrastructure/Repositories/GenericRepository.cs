@@ -51,4 +51,10 @@ internal class GenericRepository<TEntity, Tkey> : IGenericRepository<TEntity, Tk
         var query = SpacificationEvaluator.GenerateQuery<TEntity, Tkey>(_dbContext.Set<TEntity>(), spec);
         return await query.FirstOrDefaultAsync();
     }
+
+    public async Task<int> CountAsync(ISpecifications<TEntity, Tkey> spec)
+    {
+        var query = SpacificationEvaluator.GenerateQuery<TEntity, Tkey>(_dbContext.Set<TEntity>(), spec);
+        return await query.CountAsync();
+    }
 }

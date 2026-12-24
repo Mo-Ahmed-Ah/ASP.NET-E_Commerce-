@@ -11,4 +11,5 @@ public interface IGenericRepository<TEntity, Tkey> where TEntity : BaseEntity<Tk
     Task<TEntity?> GetByIdAsync(ISpecifications<TEntity, Tkey> spec);
     Task<IReadOnlyList<TEntity>> GetAllAsync();
     Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecifications<TEntity, Tkey> spec);
+    Task<int> CountAsync(ISpecifications<TEntity, Tkey> spec);
 }

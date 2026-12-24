@@ -32,14 +32,19 @@ internal class ProductServices : IProductService
         return Result<IReadOnlyList<ProductBrandDto>>.Fail(new Error("ProductBrand.NotFound", "No brands found.", Errortype.NotFound));
     }
 
-    public async Task<Result<IReadOnlyList<ProductDto>>> GetAllProductsAsync(ProductQueryParams queryParams)
+    public async Task<Result<PaginatedResult<ProductDto>>> GetAllProductsAsync(ProductQueryParams queryParams)
     {
         var spec = new ProductWithTypeAndBrandSpec(queryParams);
+        var specCount = new ProductCountSpect(queryParams);
+        var Count = await _unitOfWork.GetRepository<Product, int>().CountAsync(specCount);
         var products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync(spec);
         var data = _mapper.Map<IReadOnlyList<ProductDto>>(products);
         if (data.Any())
-            return Result<IReadOnlyList<ProductDto>>.Ok(data);
-        return Result<IReadOnlyList<ProductDto>>.Fail(new Error("Product.NotFound", "No products found.", Errortype.NotFound));
+        {
+            var result = new PaginatedResult<ProductDto>(queryParams.PageIndex, queryParams.PageSize, Count, data);
+            return Result<PaginatedResult<ProductDto>>.Ok(result);
+        }
+        return Result<PaginatedResult<ProductDto>>.Fail(new Error("Product.NotFound", "No products found.", Errortype.NotFound));
     }
 
     public async Task<Result<IReadOnlyList<ProductTypeDto>>> GetAllTypesAsync()
