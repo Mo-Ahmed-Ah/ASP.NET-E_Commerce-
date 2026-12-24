@@ -1,5 +1,6 @@
 ﻿using E_Commerce.Domain.Contracts;
 using E_Commerce.Domain.Entities;
+using E_Commerce.Domain.Entities.Orders;
 using E_Commerce.Infrastructure.Data.Contexts;
 using E_Commerce.Infrastructure.Extentions;
 using Microsoft.EntityFrameworkCore;
@@ -31,6 +32,7 @@ internal class CatalogDataSeeder(ECommerceDbContext context, ILogger<CatalogData
             await SeedDataMethids.SeedDataIfEmpty<ProductBrand, int>(seedRoot, "brands.json", context, logger);
             await SeedDataMethids.SeedDataIfEmpty<ProductType, int>(seedRoot, "types.json", context, logger);
             await SeedDataMethids.SeedDataIfEmpty<Product, int>(seedRoot, "products.json", context, logger);
+            await SeedDataMethids.SeedDataIfEmpty<DeliveryMethod, int>(seedRoot, "delivery.json", context, logger);
         }
         catch (Exception ex)
         {

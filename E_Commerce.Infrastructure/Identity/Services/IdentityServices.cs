@@ -69,7 +69,7 @@ internal class IdentityServices : IIdentityServices
             City = user.Address.City,
             Country = user.Address.Country,
             Street = user.Address.Street,
-            FristName = user.Address.FristName,
+            FirstName = user.Address.FirstName,
             LastName = user.Address.LastName
         });
     }
@@ -94,7 +94,7 @@ internal class IdentityServices : IIdentityServices
                 City = addressDto.City,
                 Country = addressDto.Country,
                 Street = addressDto.Street,
-                FristName = addressDto.FristName,
+                FirstName = addressDto.FirstName,
                 LastName = addressDto.LastName
             };
         }
@@ -103,7 +103,7 @@ internal class IdentityServices : IIdentityServices
             user.Address.City = addressDto.City;
             user.Address.Country = addressDto.Country;
             user.Address.Street = addressDto.Street;
-            user.Address.FristName = addressDto.FristName;
+            user.Address.FirstName = addressDto.FirstName;
             user.Address.LastName = addressDto.LastName;
         }
         var result = await _userManager.UpdateAsync(user);

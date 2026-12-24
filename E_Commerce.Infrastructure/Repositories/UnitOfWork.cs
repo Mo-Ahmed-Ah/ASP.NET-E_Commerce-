@@ -28,6 +28,6 @@ internal class UnitOfWork : IUnitOfWork
 
     public Task<int> SaveChangesAsync()
     {
-        throw new NotImplementedException();
+        return _dbContext.SaveChangesAsync();
     }
 }

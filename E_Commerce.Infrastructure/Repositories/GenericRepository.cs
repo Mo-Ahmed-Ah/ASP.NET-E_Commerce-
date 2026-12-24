@@ -15,7 +15,7 @@ internal class GenericRepository<TEntity, Tkey> : IGenericRepository<TEntity, Tk
         _dbContext = dbContext;
     }
 
-    public async Task AddAsyn(TEntity entity)
+    public async Task AddAsync(TEntity entity)
     {
         await _dbContext.Set<TEntity>().AddAsync(entity);
     }

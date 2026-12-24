@@ -11,7 +11,7 @@ public class AddressDto
     [Required]
     public string Street { get; set; } = default!;
     [Required]
-    public string FristName { get; set; } = default!;
+    public string FirstName { get; set; } = default!;
     [Required]
     public string LastName { get; set; } = default!;
 }
