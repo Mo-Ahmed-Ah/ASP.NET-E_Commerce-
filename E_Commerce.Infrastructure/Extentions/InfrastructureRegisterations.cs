@@ -20,7 +20,6 @@ public static class InfrastructureRegisterations
         service.AddKeyedScoped<IDataSeeder, CatalogDataSeeder>("Catalog");
         service.AddScoped<IUnitOfWork, UnitOfWork>();
         //service.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-
         return service;
     }
 }

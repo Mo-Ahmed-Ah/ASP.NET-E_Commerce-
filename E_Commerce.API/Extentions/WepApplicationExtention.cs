@@ -11,4 +11,6 @@ public static class WepApplicationExtention
         await dataSeeder.SeedDataAsync();
         return app;
     }
+
+
 }

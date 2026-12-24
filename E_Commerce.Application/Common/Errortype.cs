@@ -9,4 +9,5 @@ public enum Errortype
     Authorization = 4,
     Forbidden = 5,
     InValidCredentials = 6,
+    Unauthorized = 7
 }
