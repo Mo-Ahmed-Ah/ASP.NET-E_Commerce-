@@ -1,4 +1,5 @@
-﻿using E_Commerce.Application.Common;
+﻿using E_Commerce.API.Attributes;
+using E_Commerce.Application.Common;
 using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTOs.ProductBrands;
 using E_Commerce.Application.DTOs.Products;
@@ -16,6 +17,7 @@ public class ProductsController : ApiBaseController
         _productService = productService;
     }
     [HttpGet]
+    [RedisCache(60)]
     public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery] ProductQueryParams queryParams)
     {
         var result = await _productService.GetAllProductsAsync(queryParams);

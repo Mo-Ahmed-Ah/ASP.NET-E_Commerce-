@@ -10,6 +10,8 @@ public static class ApplicationServiceRegisteration
     {
         services.AddAutoMapper(c => { }, typeof(ApplicationServiceRegisteration).Assembly);
         services.AddScoped<IProductService, ProductServices>();
+        services.AddScoped<IBasketServices, BasketServices>();
+        services.AddSingleton<ICacheServices, CacheServices>();
         return services;
     }
 }
